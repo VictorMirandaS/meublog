@@ -1,0 +1,14 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    <h2>Posts</h2>
+    {% for post in posts %}
+        <article>
+            <h3>{{ post.title }}</h3>
+            <p>{{ post.content }}</p>
+            <small>{{ post.created_at }}</small>
+        </article>
+    {% empty %}
+        <p>Nenhum post encontrado.</p>
+    {% endfor %}
+{% endblock %}
