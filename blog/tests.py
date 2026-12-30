@@ -18,3 +18,11 @@ def test_str_post():
         content="Conteúdo"
     )
     assert str(post) == "Título teste"
+    
+@pytest.mark.django_db
+def test_post_content():
+    post = Post.objects.create(
+        title="Post de teste",
+        content="Testando o conteúdo do post"
+    )
+    assert len(post.content) > 0
